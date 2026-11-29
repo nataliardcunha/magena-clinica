@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TipoUsuario {
+  PACIENTE
+  ADMIN
+}
+
+enum StatusDisponibilidade {
+  LIVRE
+  AGENDADO
+  BLOQUEADO
+}
+
+enum StatusConsulta {
+  AGENDADA
+  CANCELADA
+  FALTOU
+}
+
+model Usuario {
+  id        Int         @id @default(autoincrement())
+  nome      String
+  email     String      @unique
+  senhaHash String
+  telefone  String?
+  tipo      TipoUsuario @default(PACIENTE)
+  consultas Consulta[]
+  criadoEm  DateTime    @default(now())
+}
+
+model Especialidade {
+  id      Int      @id @default(autoincrement())
+  nome    String   @unique
+  medicos Medico[]
+}
+
+model Medico {
+  id               Int               @id @default(autoincrement())
+  nome             String
+  crm              String            @unique
+  especialidadeId  Int
+  especialidade    Especialidade     @relation(fields: [especialidadeId], references: [id])
+  disponibilidades Disponibilidade[]
+}
+
+model Disponibilidade {
+  id             Int                   @id @default(autoincrement())
+  medicoId       Int
+  medico         Medico                @relation(fields: [medicoId], references: [id])
+  dataHoraInicio DateTime
+  duracaoMinutos Int                   @default(50)
+  status         StatusDisponibilidade @default(LIVRE)
+  consultas      Consulta[]
+
+  @@unique([medicoId, dataHoraInicio])
+}
+
+model Consulta {
+  id                Int             @id @default(autoincrement())
+  pacienteId        Int
+  paciente          Usuario         @relation(fields: [pacienteId], references: [id])
+  disponibilidadeId Int
+  disponibilidade   Disponibilidade @relation(fields: [disponibilidadeId], references: [id])
+  status            StatusConsulta  @default(AGENDADA)
+  criadoEm          DateTime        @default(now())
+}

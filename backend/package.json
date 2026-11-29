@@ -1,0 +1,30 @@
+{
+  "name": "magena-clinica-backend",
+  "version": "1.0.0",
+  "description": "API da Clínica Magena (Node + Express + Prisma + PostgreSQL) - trabalho de Engenharia Web e Banco de Dados II",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:push": "prisma generate && prisma db push",
+    "db:procedures": "node prisma/aplicar-procedures.js",
+    "db:seed": "node prisma/seed.js",
+    "db:setup": "prisma generate && prisma db push && node prisma/aplicar-procedures.js && node prisma/seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "prisma": "^6.19.3"
+  }
+}

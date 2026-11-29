@@ -1,0 +1,17 @@
+# Banco PostgreSQL local para desenvolvimento e para a apresentação (não depende do Render).
+#   docker compose up -d      sobe o banco
+#   docker compose down       desliga (os dados ficam guardados)
+#   docker compose down -v    desliga e APAGA os dados
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: magena
+      POSTGRES_PASSWORD: magena
+      POSTGRES_DB: magena
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
